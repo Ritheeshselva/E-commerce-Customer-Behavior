@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Customer Behavior Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <h1>E-Commerce Customer Behavior Prediction and Visualization Web Application</h1>
+            <p>Predict whether a customer is likely to make a purchase and explore behavior trends.</p>
+        </header>
+
+        <section class="panel">
+            <h2>Customer Prediction Form</h2>
+            <form id="predictionForm" class="form-grid">
+                <label>
+                    Age
+                    <input type="number" id="age" name="age" min="10" max="100" step="1" required>
+                </label>
+
+                <label>
+                    Gender
+                    <select id="gender" name="gender" required>
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </label>
+
+                <label>
+                    Time Spent on Website (minutes)
+                    <input type="number" id="time_spent_on_website" name="time_spent_on_website" min="0" max="120" step="0.1" required>
+                </label>
+
+                <label>
+                    Number of Pages Visited
+                    <input type="number" id="number_of_pages_visited" name="number_of_pages_visited" min="1" max="100" step="1" required>
+                </label>
+
+                <label>
+                    Device Type
+                    <select id="device_type" name="device_type" required>
+                        <option value="">Select</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Tablet">Tablet</option>
+                    </select>
+                </label>
+
+                <label>
+                    Product Category
+                    <select id="product_category" name="product_category" required>
+                        <option value="">Select</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Grocery">Grocery</option>
+                    </select>
+                </label>
+
+                <button type="submit" class="btn">Predict Purchase</button>
+            </form>
+
+            <div id="resultCard" class="result hidden">
+                <h3>Prediction Result</h3>
+                <p id="predictionText"></p>
+                <p id="confidenceText"></p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Behavior Visualization Dashboard</h2>
+            <div class="charts-grid">
+                <article class="chart-card">
+                    <h3>Purchase vs Non-Purchase</h3>
+                    <div class="chart-wrap">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Customer Distribution (Gender)</h3>
+                    <div class="chart-wrap">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card chart-wide">
+                    <h3>Time Spent vs Purchase Rate</h3>
+                    <div class="chart-wrap">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card chart-wide">
+                    <h3>Most Purchased Cities (Top 10)</h3>
+                    <div class="chart-wrap">
+                        <canvas id="cityChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Most Used Payment Methods (Purchases)</h3>
+                    <div class="chart-wrap">
+                        <canvas id="paymentChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Purchase Rate by Age Group</h3>
+                    <div class="chart-wrap">
+                        <canvas id="ageChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card chart-wide">
+                    <h3>Top Purchased Product Categories</h3>
+                    <div class="chart-wrap">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Dataset Summary Overview</h2>
+            <div class="kpi-grid">
+                <article class="kpi-card">
+                    <h3>Total Customers</h3>
+                    <p id="kpiTotalCustomers">-</p>
+                </article>
+                <article class="kpi-card">
+                    <h3>Conversion Rate</h3>
+                    <p id="kpiConversionRate">-</p>
+                </article>
+                <article class="kpi-card">
+                    <h3>Avg Time Spent</h3>
+                    <p id="kpiAvgTimeSpent">-</p>
+                </article>
+                <article class="kpi-card">
+                    <h3>Avg Pages Visited</h3>
+                    <p id="kpiAvgPagesVisited">-</p>
+                </article>
+                <article class="kpi-card">
+                    <h3>Top Purchased City</h3>
+                    <p id="kpiTopCity">-</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Prediction Quality and Decision Insights</h2>
+            <div class="metrics-grid">
+                <article class="metric-card">
+                    <h3>Overall Correct Predictions</h3>
+                    <p id="metricAccuracy">-</p>
+                </article>
+                <article class="metric-card">
+                    <h3>Reliable Yes Predictions</h3>
+                    <p id="metricPrecision">-</p>
+                </article>
+                <article class="metric-card">
+                    <h3>Detected Actual Buyers</h3>
+                    <p id="metricRecall">-</p>
+                </article>
+                <article class="metric-card">
+                    <h3>Balanced Performance Score</h3>
+                    <p id="metricF1">-</p>
+                </article>
+            </div>
+
+            <div class="confusion-box" id="confusionBox">
+                Correct No-Buy: - | False Buy Alert: - | Missed Buyer: - | Correct Buyer: -
+            </div>
+
+            <article class="chart-card chart-wide">
+                <h3>What Influences Predictions the Most (%)</h3>
+                <div class="chart-wrap">
+                    <canvas id="featureImportanceChart"></canvas>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

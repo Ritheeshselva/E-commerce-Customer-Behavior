@@ -1,0 +1,232 @@
+:root {
+    --bg: #eef1f4;
+    --surface: #ffffff;
+    --text: #111111;
+    --muted: #4c4c4c;
+    --border: #d3d7dd;
+    --accent: #000000;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 20%, #ffffff 0%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(120deg, #edf1f5 0%, #e6eaef 60%, #dde3ea 100%);
+}
+
+.container {
+    width: min(1100px, 92vw);
+    margin: 2rem auto 3rem;
+    display: grid;
+    gap: 1.2rem;
+}
+
+.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem;
+    box-shadow: var(--shadow);
+}
+
+.hero h1 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.25rem, 2.2vw, 2rem);
+}
+
+.hero p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem;
+    box-shadow: var(--shadow);
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+.kpi-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6fa 100%);
+}
+
+.kpi-card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.kpi-card p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.9rem;
+    align-items: end;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.95rem;
+}
+
+input,
+select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.65rem 0.7rem;
+    font-size: 0.95rem;
+    background: #fcfcfc;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #9aa3ad;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.result {
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    padding: 0.9rem;
+}
+
+.result p {
+    margin: 0.35rem 0;
+}
+
+.hidden {
+    display: none;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.chart-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+    padding: 0.9rem;
+}
+
+.chart-card h3 {
+    margin: 0 0 0.8rem;
+    font-size: 1rem;
+}
+
+.chart-wide {
+    grid-column: 1 / -1;
+}
+
+.chart-wrap {
+    position: relative;
+    height: 300px;
+}
+
+.chart-wide .chart-wrap {
+    height: 340px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.metric-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem;
+    background: #fbfcfe;
+}
+
+.metric-card h3 {
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.metric-card p {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.confusion-box {
+    border: 1px dashed #aeb8c2;
+    border-radius: 10px;
+    background: #f7fafc;
+    padding: 0.7rem 0.8rem;
+    margin-bottom: 0.9rem;
+    font-weight: 600;
+    color: #2c2c2c;
+}
+
+@media (max-width: 720px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-wide {
+        grid-column: auto;
+    }
+}
